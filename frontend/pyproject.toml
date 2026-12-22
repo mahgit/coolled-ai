@@ -1,0 +1,15 @@
+[project]
+name = "decision-frontend"
+version = "0.1.0"
+description = "Authenticated frontend for the decision workflow"
+requires-python = ">=3.12"
+dependencies = [
+    "aws-cdk-lib>=2.278.0,<3",
+    "boto3>=1.35,<2",
+    "constructs>=10,<11",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]

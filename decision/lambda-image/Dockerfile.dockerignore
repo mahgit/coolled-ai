@@ -1,0 +1,8 @@
+*
+!lambda-image/
+!lambda-image/Dockerfile
+!led_lambda_handler.py
+!led_control.py
+!decision.py
+!payload_text.py
+!payload_pixel.py

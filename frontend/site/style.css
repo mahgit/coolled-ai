@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; color: #172033; background: #f3f5f9; margin: 0; }
+main { max-width: 860px; margin: 2rem auto; padding: 1.5rem; background: white; border-radius: 0.6rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+label { display: block; font-weight: bold; margin: 1rem 0 0.5rem; }
+select, textarea { display: block; box-sizing: border-box; width: 100%; padding: 0.7rem; font: inherit; }
+button { padding: 0.5rem 1rem; cursor: pointer; margin-top: 0.5rem; }
+#animation { width: 512px; max-width: 100%; height: auto; image-rendering: pixelated; background: #000; }
+#error { color: #a00000; white-space: pre-wrap; }
+@media (max-width: 600px) { main { margin: 0; border-radius: 0; } }

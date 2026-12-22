@@ -1,0 +1,51 @@
+menu "LED Controller"
+
+config LED_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+    help
+        Wi-Fi network name used by the device.
+
+config LED_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+    help
+        Wi-Fi password. This value is stored in the local sdkconfig file.
+
+config LED_AWS_DEVICE_JSON
+    string "AWS IoT device metadata JSON path (required)"
+    default ""
+    help
+        Path to device.json containing the AWS IoT endpoint and thing name.
+        Relative paths are relative to the project directory.
+
+config LED_AWS_CERTIFICATE
+    string "AWS IoT client certificate path (required)"
+    default ""
+    help
+        Path to the client certificate PEM. Relative paths are relative to
+        the project directory.
+
+config LED_AWS_PRIVATE_KEY
+    string "AWS IoT private key path (required)"
+    default ""
+    help
+        Path to the client private key PEM. Relative paths are relative to
+        the project directory.
+
+config LED_AWS_ROOT_CA
+    string "AWS IoT root CA path (optional)"
+    default ""
+    help
+        Path to a server root CA PEM. Relative paths are relative to the
+        project directory. When empty, the ESP-IDF certificate bundle is
+        used and must include a CA that validates the server certificate.
+
+config LED_FONT_PATH
+    string "TrueType/OpenType font path (required)"
+    default ""
+    help
+        Font embedded into the firmware. Relative paths are relative to the
+        project directory. Make sure you may embed the selected font.
+
+endmenu

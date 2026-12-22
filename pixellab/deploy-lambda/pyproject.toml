@@ -1,0 +1,26 @@
+[project]
+name = "pixellab-deploy-lambda"
+version = "0.1.0"
+description = "CDK deployment of the PixelLab animation Lambda (container image)"
+requires-python = ">=3.13"
+dependencies = [
+    "aws-cdk-lib>=2.278.0",
+    "boto3>=1.44.9",
+    "constructs>=10,<11",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+# pixellab/ 配下にあるため、親の uv ワークスペースには含められない。独立したプロジェクトにする
+[tool.uv.workspace]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

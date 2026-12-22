@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoolLED表示制御</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <p id="loading">認証を確認しています...</p>
+    <section id="app" hidden>
+      <header><h1>CoolLED表示制御</h1><button id="logout" type="button">ログアウト</button></header>
+      <label for="state">入力指示</label>
+      <textarea id="state" rows="5" placeholder="テキストを入力してください"></textarea>
+      <label for="device">MQTT制御デバイス</label>
+      <select id="device"></select>
+      <p><button id="run" type="button">実行</button></p>
+      <p>実行状態: <strong id="status" role="status">未実行</strong></p>
+      <p id="error" role="alert"></p>
+      <button id="retry" type="button" hidden>状態を再取得</button>
+      <label for="output">意思決定結果</label>
+      <textarea id="output" rows="12" readonly></textarea>
+      <label for="animation">出力アニメーション</label>
+      <img id="animation" alt="出力アニメーション" hidden>
+    </section>
+  </main>
+</body>
+</html>

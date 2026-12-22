@@ -1,0 +1,9 @@
+/build/
+/build-connect/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+.env
+*.key
+*.pem
+device.json

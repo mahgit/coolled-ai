@@ -1,0 +1,9 @@
+# 許可リスト方式。.env (API キー) や出力画像がビルドコンテキストに入らないようにする
+*
+!lambda-image/Dockerfile
+!lambda_handler.py
+!animate_pixellab.py
+!animate_pixellab_withtext.py
+!animation_to_json.py
+!generate_pixellab.py
+!image_size.py
