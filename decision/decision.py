@@ -23,6 +23,17 @@ def frames_from_score(score: float, levels: tuple[int, ...] = FRAME_LEVELS) -> i
     frames = levels[index] + (position - index) * (levels[index + 1] - levels[index])
     return min(max(2 * round(frames / 2), MIN_FRAME), MAX_FRAME)
 
+def level_from_score(score: float, num_levels: int) -> int:
+    """Map an expected score (0 to num_levels - 1) onto 0..MAX_LEVEL.
+
+    The 0..MAX_LEVEL range is split into num_levels equal bins and the score
+    is placed at the top of its bin: (score + 1) / num_levels * (MAX_LEVEL + 1) - 1.
+    The lowest level therefore stays above 0 (a dark text is still visible,
+    a slow scroll still moves) and the highest level reaches MAX_LEVEL.
+    """
+    level = int((score + 1) / num_levels * (MAX_LEVEL + 1) - 1)
+    return min(max(level, 0), MAX_LEVEL)
+
 def decision_text(prompt: str, api_key: str | None = None):
     with TypeSafeClient(model="jev-latest", api_key=api_key) as client:
         response = client.system_one(
@@ -147,8 +158,8 @@ def decision_text(prompt: str, api_key: str | None = None):
             text_json = {
                 "color" : response.choices["color"].choice,
                 "mode" : response.choices["mode"].choice,
-                "speed" : int(response.scores["speed"].score / num_speed * MAX_LEVEL),
-                "brightness" : int(response.scores["brightness"].score / num_brightness * MAX_LEVEL),
+                "speed" : level_from_score(response.scores["speed"].score, num_speed),
+                "brightness" : level_from_score(response.scores["brightness"].score, num_brightness),
                 "font-size" : int(response.choices["font-size"].choice),
             }
             if response.nouls["is_shadow"].noul > 0.5:
@@ -199,7 +210,7 @@ def decision_command(prompt: str, api_key: str | None = None) -> dict:
         if response.nouls["is_command"].noul > THRESHOLD_COMMAND:
             command_json = {
                 "switch": 0 if response.nouls["switch"].noul > 0.5 else 1,
-                "brightness": int(response.scores["brightness"].score / len(response.scores["brightness"].legend) * MAX_LEVEL)
+                "brightness": level_from_score(response.scores["brightness"].score, len(response.scores["brightness"].legend))
             }
 
         return command_json, response.nouls["is_command"].noul
@@ -276,11 +287,9 @@ def decision_pixel(prompt: str, api_key: str | None = None) -> dict:
 
 
 def decision(prompt: str, api_key: str | None = None) -> dict:
-    text_json = decision_text(prompt, api_key)
-    command_json = decision_command(prompt, api_key)
-    pixel_json, is_pixel_noul = decision_pixel(prompt, api_key)
     text_json, is_text_noul = decision_text(prompt, api_key)
     command_json, is_command_noul = decision_command(prompt, api_key)
+    pixel_json, is_pixel_noul = decision_pixel(prompt, api_key)
     return {
         "text": text_json,
         "command": command_json,
