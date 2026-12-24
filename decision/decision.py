@@ -276,11 +276,9 @@ def decision_pixel(prompt: str, api_key: str | None = None) -> dict:
 
 
 def decision(prompt: str, api_key: str | None = None) -> dict:
-    text_json = decision_text(prompt, api_key)
-    command_json = decision_command(prompt, api_key)
-    pixel_json, is_pixel_noul = decision_pixel(prompt, api_key)
     text_json, is_text_noul = decision_text(prompt, api_key)
     command_json, is_command_noul = decision_command(prompt, api_key)
+    pixel_json, is_pixel_noul = decision_pixel(prompt, api_key)
     return {
         "text": text_json,
         "command": command_json,
